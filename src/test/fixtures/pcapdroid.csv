@@ -1,0 +1,9 @@
+IPProto,SrcIP,SrcPort,DstIp,DstPort,UID,App,PackageName,Proto,Status,Info,BytesSent,BytesRcvd,PktsSent,PktsRcvd,FirstSeen,LastSeen
+6,10.215.173.1,40012,142.250.72.142,443,10123,Weather Now,com.example.weather-now,TLS,Closed,googleads.g.doubleclick.net,1820,5402,9,11,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00
+6,10.215.173.1,40013,52.1.1.1,443,10123,Weather Now,com.example.weather-now,TLS,Closed,api.weathernow.example,900,4000,6,8,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00
+6,10.215.173.1,40014,52.1.1.2,443,10123,Weather Now,com.example.weather-now,TLS,Closed,sdk.foursquare.com,700,300,5,4,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00
+6,10.215.173.1,40015,52.1.1.2,443,10123,Weather Now,com.example.weather-now,TLS,Closed,sdk.foursquare.com,700,300,5,4,2026-11-20T09:16:02.000-08:00,2026-11-20T09:16:04.000-08:00
+17,10.215.173.1,40016,10.215.173.2,53,10124,Maps, Bus & Train,com.example.transit,DNS,Closed,api.radar.io,60,120,1,1,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:02.000-08:00
+6,10.215.173.1,40017,93.184.216.34,443,10124,Maps, Bus & Train,com.example.transit,TLS,Closed,,500,500,3,3,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00
+6,10.215.173.1,40018,142.250.1.1,443,10125,Chrome,com.android.chrome,TLS,Closed,www.newsdaily.example,500,500,3,3,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00
+6,10.215.173.1,40019,157.240.1.1,443,10126,Instagram,com.instagram.android,TLS,Closed,graph.instagram.com,500,500,3,3,2026-11-20T09:15:02.000-08:00,2026-11-20T09:15:04.000-08:00

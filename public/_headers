@@ -1,0 +1,16 @@
+# Security headers for every response. This site is static assets only (no
+# Worker code), so Cloudflare applies these to all of it, including the SPA fallback.
+#
+# The key line is connect-src 'none': once the page has loaded it cannot make
+# any network request (fetch, XHR, WebSocket, beacon), including from the Web
+# Worker that parses files. A bug or a compromised dependency can't send a
+# user's file anywhere. Navigation links (to plaintextprivacy.org) still work.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

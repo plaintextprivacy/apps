@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "plaintextprivacy-apps",
+  // set this to today's date and update when you make breaking changes
+  "compatibility_date": "2026-11-30",
+  // static assets only: there is no Worker code, so nothing on the server
+  // can see or receive what users load into the tools
+  "assets": {
+    "directory": "./dist",
+    // serve index.html for any path that doesn't match a file (SPA routing)
+    "not_found_handling": "single-page-application"
+  },
+  // Cloudflare creates the DNS record and certificate for the subdomain on
+  // first deploy. Remove this block if you'd rather add the domain in the dashboard
+  "routes": [{ "pattern": "apps.plaintextprivacy.org", "custom_domain": true }],
+  // only serve on the real domain, not a *.workers.dev copy
+  "workers_dev": false,
+  "preview_urls": false
+}
