@@ -1,0 +1,10 @@
+# Code owners for this repository.
+# Every file is owned by @plaintextprivacy, so any pull request needs their
+# approval when the branch ruleset requires review from Code Owners.
+# The owner merges their own PRs through the ruleset's bypass list.
+#
+# Later lines override earlier ones. To give someone ownership of part of the
+# repo, add a more specific line below, e.g.
+#   /src/content/*.es.ts  @plaintextprivacy @spanish-reviewer
+
+* @plaintextprivacy
