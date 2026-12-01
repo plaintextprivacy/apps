@@ -66,7 +66,7 @@ src/
     lib/                      parsers, analysis, worker
     data/
       trackers.ts             domain → company + category (STARTER LIST, see below)
-      categories.ts           labels, descriptions and colours
+      categories.ts           labels, descriptions and colors
       apps.ts                 friendly names for common apps, browser list
       guides.ts               links back to plaintextprivacy.org
     sample/                   made-up report for the "try sample data" button
@@ -79,7 +79,7 @@ decide where the list comes from long-term:
 
 - **DuckDuckGo Tracker Radar:** the most complete, but CC BY-NC-SA (non-commercial). Your consulting
   side may make that a problem.
-- **Exodus Privacy** and **Disconnect:** check their current licences before bundling.
+- **Exodus Privacy** and **Disconnect:** check their current licenses before bundling.
 - **Keep curating your own:** the format is simple, and an import script could generate it.
 
 Tests check that no domain is listed twice and every category exists. The most specific domain wins, so
@@ -98,7 +98,7 @@ you can add `ads.example.com` as advertising even if `example.com` is listed as 
 - The built site served by `wrangler dev` with the real `_headers` and loaded in headless Chrome:
   - no CSP violations on `/`, `/app-traffic` or an unknown path
   - the worker loads when the page opens
-  - with the browser offline, both an iPhone report and a PCAPdroid CSV were analysed
+  - with the browser offline, both an iPhone report and a PCAPdroid CSV were analyzed
   - zero network requests after page load
   - a deliberate `fetch()` and `sendBeacon()` to another site were both blocked
 - Layout checked at desktop and iPhone widths
@@ -111,7 +111,7 @@ you can add `ads.example.com` as advertising even if `example.com` is listed as 
   (`IPProto,SrcIP,...,App,PackageName,Proto,Status,Info,...`). Run one real "Save as CSV" export through
   it too. The button names in the Android steps (Start, Stop, Connections, Save as CSV) also come from
   PCAPdroid's source.
-- **Licence:** the main repo is MIT for code. Copy its `LICENSE.txt` here if you want the same terms.
+- **License:** the main repo is MIT for code. Copy its `LICENSE.txt` here if you want the same terms.
 
 ## Ideas for v2
 

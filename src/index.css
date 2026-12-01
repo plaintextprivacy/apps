@@ -155,3 +155,21 @@ code:not(pre code) {
     background-color: var(--color-bg-elevated);
   }
 }
+
+/* keep keyboard focus clear of the sticky header and the sticky "Clear results"
+   bar when the browser scrolls a focused element into view (WCAG 2.4.11) */
+html {
+  scroll-padding-top: 6.5rem;
+}
+
+/* respect the operating system's reduce-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

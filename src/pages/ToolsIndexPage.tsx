@@ -28,7 +28,7 @@ export const ToolsIndexPage = () => {
 
   return (
     <>
-      <section className='max-w-2xl'>
+      <section>
         <h1 className='text-title-lg font-medium text-text-primary sm:text-display-sm'>
           Privacy tools that keep your data <span className='text-gradient'>on your device</span>
         </h1>

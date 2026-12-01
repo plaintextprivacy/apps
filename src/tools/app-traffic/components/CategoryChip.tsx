@@ -23,7 +23,7 @@ export const CategoryChip = ({ id }: { id: CategoryId }) => {
   return (
     <span
       title={category.description}
-      className={`inline-flex items-center rounded-sm border px-1.5 py-px text-micro font-medium ${LEVEL_CHIP[category.level]}`}
+      className={`inline-flex items-center rounded-sm border px-2 py-0.5 text-caption font-medium ${LEVEL_CHIP[category.level]}`}
     >
       {category.label}
     </span>

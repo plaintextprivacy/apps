@@ -18,6 +18,6 @@ export const parseReport = (text: string): ParsedReport => {
   if (firstLine.includes(',')) return parsePcapdroidCsv(text)
 
   throw new ReportError(
-    "We couldn't recognise this file. It should be an iPhone App Privacy Report (.ndjson) or a PCAPdroid connections export (.csv)."
+    "We couldn't recognize this file. It should be an iPhone App Privacy Report (.ndjson) or a PCAPdroid connections export (.csv)."
   )
 }

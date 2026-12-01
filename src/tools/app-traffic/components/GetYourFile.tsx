@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Tabs } from '@/components/Tabs'
 
 type Tab = 'iphone' | 'android'
 
@@ -48,47 +49,30 @@ export const GetYourFile = () => {
       <h2 id='get-file-heading' className='text-heading-md font-medium text-text-primary'>
         1. Get your file
       </h2>
-      <div
-        role='tablist'
-        aria-label='Phone type'
-        className='mt-4 inline-flex rounded-md border border-default p-0.5'
-      >
-        {(['iphone', 'android'] as const).map((id) => (
-          <button
-            key={id}
-            role='tab'
-            id={`tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls={`panel-${id}`}
-            onClick={() => setTab(id)}
-            className={`rounded-sm px-4 py-1.5 text-label font-medium transition-colors ${
-              tab === id
-                ? 'bg-bg-elevated text-text-primary'
-                : 'text-text-secondary hover:text-text-primary'
-            }`}
-          >
-            {id === 'iphone' ? 'iPhone' : 'Android'}
-          </button>
-        ))}
-      </div>
-      <div
-        role='tabpanel'
-        id={`panel-${tab}`}
-        aria-labelledby={`tab-${tab}`}
-        className='mt-4 max-w-[700px]'
-      >
-        <p className='text-body-md text-text-secondary'>{content.intro}</p>
-        <ol className='mt-3 space-y-2'>
-          {content.steps.map((step, i) => (
-            <li key={i} className='flex gap-3 text-body-md text-text-secondary'>
-              <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bg-elevated text-micro font-medium text-text-primary'>
-                {i + 1}
-              </span>
-              <span>{renderInline(step)}</span>
-            </li>
-          ))}
-        </ol>
-        <p className='mt-3 text-label text-text-tertiary'>{content.note}</p>
+      <div className='mt-4'>
+        <Tabs
+          label='Phone type'
+          items={[
+            { id: 'iphone', label: 'iPhone' },
+            { id: 'android', label: 'Android' }
+          ]}
+          selected={tab}
+          onSelect={setTab}
+          panelClassName='mt-4 max-w-[700px]'
+        >
+          <p className='text-body-md text-text-secondary'>{content.intro}</p>
+          <ol className='mt-3 space-y-2'>
+            {content.steps.map((step, i) => (
+              <li key={i} className='flex gap-3 text-body-md text-text-secondary'>
+                <span className='flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-bg-elevated text-micro font-medium text-text-primary'>
+                  {i + 1}
+                </span>
+                <span>{renderInline(step)}</span>
+              </li>
+            ))}
+          </ol>
+          <p className='mt-3 text-label text-text-tertiary'>{content.note}</p>
+        </Tabs>
       </div>
     </section>
   )

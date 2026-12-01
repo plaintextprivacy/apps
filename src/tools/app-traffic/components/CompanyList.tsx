@@ -11,7 +11,7 @@ export const CompanyList = ({ companies }: { companies: CompanySummary[] }) => {
       {list.map((company) => (
         <li key={company.companyId} className='p-4'>
           <div className='flex flex-wrap items-center gap-2'>
-            <h3 className='text-body-lg font-medium text-text-primary'>{company.name}</h3>
+            <h4 className='text-body-lg font-medium text-text-primary'>{company.name}</h4>
             {company.owner && (
               <span className='text-caption text-text-tertiary'>owned by {company.owner}</span>
             )}

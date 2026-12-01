@@ -1,28 +1,21 @@
 import { useState } from 'react'
+import { Tabs } from '@/components/Tabs'
 import { CATEGORIES } from '../data/categories'
 import type { AnalysisResult } from '../lib/types'
 import { AppCard } from './AppCard'
 import { CategoryChip } from './CategoryChip'
 import { CompanyList } from './CompanyList'
 import { GuideLinks } from './GuideLinks'
+import { ResultsSummary } from './ResultsSummary'
 
 type View = 'apps' | 'companies'
-
-const Stat = ({ value, label }: { value: number; label: string }) => (
-  <div className='rounded-lg border border-default bg-bg-secondary p-3 sm:p-4'>
-    <p className='text-title-sm font-medium text-text-primary sm:text-title-md'>
-      {value.toLocaleString()}
-    </p>
-    <p className='mt-0.5 text-caption text-text-secondary sm:text-label'>{label}</p>
-  </div>
-)
 
 const plural = (n: number, one: string, many: string) =>
   `${n.toLocaleString()} ${n === 1 ? one : many}`
 
 export const Results = ({ result, isSample }: { result: AnalysisResult; isSample: boolean }) => {
   const [view, setView] = useState<View>('apps')
-  const { totals, dropped } = result
+  const { dropped } = result
 
   const droppedNotes = [
     dropped.browserEntries > 0 &&
@@ -39,14 +32,13 @@ export const Results = ({ result, isSample }: { result: AnalysisResult; isSample
       <section aria-labelledby='results-heading'>
         <h2
           id='results-heading'
-          className='scroll-mt-28 text-heading-md font-medium text-text-primary'
+          tabIndex={-1}
+          className='scroll-mt-28 text-heading-md font-medium text-text-primary focus:outline-none'
         >
           {isSample ? 'Sample results (made-up apps)' : 'Your results'}
         </h2>
-        <div className='mt-4 grid grid-cols-3 gap-2 sm:gap-3'>
-          <Stat value={totals.apps} label='apps in the report' />
-          <Stat value={totals.appsWithTrackers} label='contacted tracking companies' />
-          <Stat value={totals.trackingCompanies} label='different tracking companies' />
+        <div className='mt-4'>
+          <ResultsSummary result={result} />
         </div>
         <p className='mt-3 text-caption text-text-tertiary'>
           {result.platform === 'ios'
@@ -57,34 +49,17 @@ export const Results = ({ result, isSample }: { result: AnalysisResult; isSample
       </section>
 
       <section aria-label='Results'>
-        <div
-          role='tablist'
-          aria-label='Group results'
-          className='inline-flex rounded-md border border-default p-0.5'
+        <Tabs
+          label='Group results'
+          items={[
+            { id: 'apps', label: 'By app' },
+            { id: 'companies', label: 'By company' }
+          ]}
+          selected={view}
+          onSelect={setView}
+          panelClassName='mt-4'
+          panelFocusable={false}
         >
-          {(
-            [
-              ['apps', 'By app'],
-              ['companies', 'By company']
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              role='tab'
-              aria-selected={view === id}
-              onClick={() => setView(id)}
-              className={`rounded-sm px-4 py-1.5 text-label font-medium transition-colors ${
-                view === id
-                  ? 'bg-bg-elevated text-text-primary'
-                  : 'text-text-secondary hover:text-text-primary'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <div className='mt-4' role='tabpanel'>
           {view === 'apps' ? (
             <ul className='space-y-3'>
               {result.apps.map((app) => (
@@ -94,10 +69,8 @@ export const Results = ({ result, isSample }: { result: AnalysisResult; isSample
           ) : (
             <CompanyList companies={result.companies} />
           )}
-        </div>
+        </Tabs>
       </section>
-
-      <GuideLinks result={result} />
 
       <section aria-labelledby='legend-heading'>
         <h2 id='legend-heading' className='text-heading-md font-medium text-text-primary'>
@@ -114,6 +87,8 @@ export const Results = ({ result, isSample }: { result: AnalysisResult; isSample
           ))}
         </dl>
       </section>
+
+      <GuideLinks result={result} />
 
       <section
         aria-labelledby='limits-heading'

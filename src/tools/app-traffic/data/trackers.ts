@@ -2,7 +2,7 @@ import type { CategoryId } from './categories'
 
 /**
  * STARTER LIST, hand-curated for v1. Replace or extend it with a maintained
- * list once you've chosen one whose licence fits (see README). The shape is
+ * list once you've chosen one whose license fits (see README). The shape is
  * deliberately simple so an import script can generate this file later
  *
  * Each domain matches itself and every subdomain under it. The most specific
