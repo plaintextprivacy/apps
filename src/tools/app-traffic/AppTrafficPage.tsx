@@ -9,6 +9,7 @@ import { PrivacyPromise } from './components/PrivacyPromise'
 import { GetYourFile } from './components/GetYourFile'
 import { FilePicker } from './components/FilePicker'
 import { Results } from './components/Results'
+import { Sources } from './components/Sources'
 
 type State =
   | { status: 'idle' }
@@ -18,9 +19,8 @@ type State =
 
 export const AppTrafficPage = () => {
   usePageTitle('Who are your apps talking to? · Plaintext Privacy Apps')
-  // results live only in this component's state: never in storage or the URL
+  // results live only in this component's state
   const [state, setState] = useState<State>({ status: 'idle' })
-  const resultsRef = useRef<HTMLDivElement>(null)
   const runId = useRef(0)
   const analyzer = useRef<Analyzer | null>(null)
 
@@ -32,7 +32,7 @@ export const AppTrafficPage = () => {
     }
   }, [])
 
-  const analyse = useCallback(async (input: AnalysisInput, isSample: boolean) => {
+  const analyze = useCallback(async (input: AnalysisInput, isSample: boolean) => {
     const id = ++runId.current
     setState({ status: 'working' })
     analyzer.current ??= createAnalyzer()
@@ -52,12 +52,13 @@ export const AppTrafficPage = () => {
   }
 
   useEffect(() => {
-    if (state.status === 'done') resultsRef.current?.focus()
+    // move focus to the results heading so keyboard and screen reader users land on them
+    if (state.status === 'done') document.getElementById('results-heading')?.focus()
   }, [state.status])
 
   return (
     <div className='space-y-10'>
-      <header className='max-w-2xl'>
+      <header>
         <h1 className='text-title-lg font-medium text-text-primary sm:text-display-sm'>
           Who are your apps talking to?
         </h1>
@@ -72,35 +73,40 @@ export const AppTrafficPage = () => {
       <GetYourFile />
       <FilePicker
         disabled={state.status === 'working'}
-        onFile={(file) => analyse({ file }, false)}
-        onSample={() => analyse({ text: sampleReport }, true)}
+        onFile={(file) => analyze({ file }, false)}
+        onSample={() => analyze({ text: sampleReport }, true)}
       />
 
-      <div aria-live='polite'>
-        {state.status === 'working' && (
-          <p className='flex items-center gap-2 text-body-md text-text-secondary'>
-            <LoaderCircle size={16} className='animate-spin text-accent' aria-hidden='true' />
-            Reading your file on this device…
-          </p>
-        )}
-        {state.status === 'error' && (
-          <p
-            role='alert'
-            className='flex items-start gap-2 rounded-lg border border-risk-high bg-[var(--color-warn-bg)] p-4 text-body-md text-text-primary'
-          >
-            <TriangleAlert
-              size={17}
-              className='mt-0.5 shrink-0 text-risk-high'
-              aria-hidden='true'
-            />
-            {state.message}
-          </p>
-        )}
+      <div>
+        <div role='status'>
+          {state.status === 'working' && (
+            <p className='flex items-center gap-2 text-body-md text-text-secondary'>
+              <LoaderCircle
+                size={16}
+                className='animate-spin text-accent motion-reduce:animate-none'
+                aria-hidden='true'
+              />
+              Reading your file on this device…
+            </p>
+          )}
+        </div>
+        <div role='alert'>
+          {state.status === 'error' && (
+            <p className='flex items-start gap-2 rounded-lg border border-risk-high bg-[var(--color-warn-bg)] p-4 text-body-md text-text-primary'>
+              <TriangleAlert
+                size={17}
+                className='mt-0.5 shrink-0 text-risk-high'
+                aria-hidden='true'
+              />
+              {state.message}
+            </p>
+          )}
+        </div>
       </div>
 
       {state.status === 'done' && (
-        <div ref={resultsRef} tabIndex={-1} className='scroll-mt-12 space-y-6 outline-none'>
-          <div className='sticky top-12 z-30 -mx-6 flex justify-end border-b border-default bg-[#09090b] px-6 py-2'>
+        <div className='space-y-6'>
+          <div className='sticky top-12 z-30 -mx-4 flex justify-end border-b border-default bg-[#09090b] px-4 py-2 sm:-mx-6 sm:px-6'>
             <button
               type='button'
               onClick={clear}
@@ -113,6 +119,8 @@ export const AppTrafficPage = () => {
           <Results result={state.result} isSample={state.isSample} />
         </div>
       )}
+
+      <Sources />
     </div>
   )
 }

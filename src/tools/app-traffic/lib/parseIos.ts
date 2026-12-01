@@ -18,7 +18,7 @@ export const parseIosReport = (text: string): ParsedReport => {
   const contacts: Contact[] = []
   const access = new Map<string, Set<string>>()
   const dropped: Dropped = { websiteEntries: 0, browserEntries: 0, noHostname: 0, unreadable: 0 }
-  let recognised = 0
+  let recognized = 0
 
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim()
@@ -35,7 +35,7 @@ export const parseIosReport = (text: string): ParsedReport => {
     }
 
     if (record.type === 'networkActivity') {
-      recognised++
+      recognized++
       const appId = typeof record.bundleID === 'string' ? record.bundleID.trim() : ''
       if (!appId) {
         dropped.unreadable++
@@ -66,7 +66,7 @@ export const parseIosReport = (text: string): ParsedReport => {
         ...(owner ? { ownerHint: owner } : {})
       })
     } else if (record.type === 'access') {
-      recognised++
+      recognized++
       const accessor = record.accessor as Record<string, unknown> | undefined
       const appId = typeof accessor?.identifier === 'string' ? accessor.identifier.trim() : ''
       const category = typeof record.category === 'string' ? record.category.trim() : ''
@@ -76,7 +76,7 @@ export const parseIosReport = (text: string): ParsedReport => {
     }
   }
 
-  if (recognised === 0) {
+  if (recognized === 0) {
     throw new ReportError(
       "This doesn't look like an App Privacy Report. On your iPhone, go to Settings → Privacy & Security → App Privacy Report and use Save App Privacy Report."
     )

@@ -9,7 +9,7 @@ export type AnalysisResponse = { ok: true; result: AnalysisResult } | { ok: fals
 const GENERIC_ERROR =
   "Something went wrong reading this file. Check it's the right kind of file and try again."
 
-/** reads, parses and analyses. Never throws: errors come back as a message */
+/** reads, parses and analyzes. Never throws: errors come back as a message */
 export const analyzeInput = async (input: AnalysisInput): Promise<AnalysisResponse> => {
   try {
     let text: string

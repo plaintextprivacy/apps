@@ -1,7 +1,7 @@
 /**
  * What kind of service a contacted domain belongs to. Each category has a
  * plain-language explanation shown in the legend, and a level that sets its
- * colour (reusing the main site's risk colours)
+ * color (reusing the main site's risk colors)
  */
 
 export type CategoryId =
@@ -99,7 +99,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     id: 'unclassified',
     label: 'Not yet classified',
     description:
-      "A company we haven't catalogued yet. Your iPhone named the owner, but we don't know what the service does.",
+      "A company we haven't cataloged yet. Your iPhone named the owner, but we don't know what the service does.",
     level: 'neutral'
   }
 }
@@ -108,7 +108,7 @@ const LEVEL_RANK: Record<Level, number> = { critical: 4, high: 3, medium: 2, low
 
 export const levelRank = (level: Level): number => LEVEL_RANK[level]
 
-/** the most serious category in a list, used to colour a company or sort results */
+/** the most serious category in a list, used to color a company or sort results */
 export const worstCategory = (ids: CategoryId[]): Category =>
   ids
     .map((id) => CATEGORIES[id])

@@ -72,7 +72,7 @@ describe('analyze (sample report)', () => {
     ])
   })
 
-  it('uses the owner the iPhone names for uncatalogued domains', () => {
+  it('uses the owner the iPhone names for uncataloged domains', () => {
     const tiny = app('com.example.photo-share').thirdParties.find(
       (t) => t.name === 'Tiny Metrics Ltd'
     )
@@ -149,7 +149,7 @@ describe('analyzeInput', () => {
   it('returns a friendly error instead of throwing', async () => {
     const response = await analyzeInput({ text: 'hello' })
     expect(response.ok).toBe(false)
-    if (!response.ok) expect(response.error).toMatch(/couldn't recognise/)
+    if (!response.ok) expect(response.error).toMatch(/couldn't recognize/)
   })
 
   it('refuses very large files before reading them', async () => {
@@ -161,4 +161,21 @@ describe('analyzeInput', () => {
     expect(response.ok).toBe(false)
     if (!response.ok) expect(response.error).toMatch(/50 MB/)
   })
+})
+
+describe('analyze (hostile input)', () => {
+  it.each(['constructor', 'toString', '__proto__', 'hasOwnProperty'])(
+    'treats an app called %s like any other app',
+    (id) => {
+      const r = analyze({
+        ...report([{ appId: id, domain: 'sdk.radar.io', hits: 1 }]),
+        platform: 'ios'
+      })
+      const app = r.apps.find((a) => a.id === id)!
+      expect(app.access).toEqual([])
+      expect(app.name).not.toBe('Object')
+      expect(app.thirdParties.map((t) => t.name)).toEqual(['Radar'])
+      expect(({} as Record<string, unknown>).polluted).toBeUndefined()
+    }
+  )
 })

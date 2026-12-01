@@ -12,8 +12,6 @@ import type {
   ThirdParty
 } from './types'
 
-// ── domain lookup ──────────────────────────────────────────────────────────
-
 interface Match {
   company: Company
   category: CategoryId
@@ -26,7 +24,6 @@ for (const company of COMPANIES) {
   }
 }
 
-/** finds the most specific catalogued entry for a host */
 export const lookupDomain = (host: string): Match | undefined => {
   for (const suffix of domainSuffixes(host)) {
     const match = DOMAIN_INDEX.get(suffix)
@@ -34,8 +31,6 @@ export const lookupDomain = (host: string): Match | undefined => {
   }
   return undefined
 }
-
-// ── first-party guess ──────────────────────────────────────────────────────
 
 const IGNORED_TOKENS = new Set([
   'com',
@@ -65,10 +60,10 @@ const tokensOf = (...values: (string | undefined)[]): string[] =>
     .filter((t) => t.length >= 3 && !IGNORED_TOKENS.has(t))
 
 /**
- * Guesses whether an uncatalogued domain belongs to the app's own developer,
+ * Guesses whether an uncataloged domain belongs to the app's developer,
  * e.g. com.example.coffeerewards → api.coffeerewards.com or example.com.
- * The check is deliberately loose. Getting it wrong only moves a domain
- * between "the app's own servers" and "not recognised", never into a tracker list
+ * The check is intentionally loose. Getting it wrong only moves a domain
+ * between "the app's own servers" and "not recognized"
  */
 const looksFirstParty = (appId: string, appName: string, host: string): boolean => {
   const label = registrableDomain(host).split('.')[0] ?? ''
@@ -84,7 +79,13 @@ const ownerLooksFirstParty = (appId: string, appName: string, owner: string): bo
   return tokensOf(appId, appName).some((t) => t.length >= 4 && squashed.includes(t))
 }
 
-// ── aggregation ────────────────────────────────────────────────────────────
+/**
+ * App IDs come from the user's file, so they can be anything, including
+ * "constructor" or "__proto__". A plain `object[id]` lookup would then return
+ * a built-in JavaScript property instead of nothing. Only own keys count
+ */
+const ownValue = <T>(record: Record<string, T>, key: string): T | undefined =>
+  Object.prototype.hasOwnProperty.call(record, key) ? record[key] : undefined
 
 const addHit = (list: Map<string, number>, domain: string, hits: number) =>
   list.set(domain, (list.get(domain) ?? 0) + hits)
@@ -122,7 +123,7 @@ export const analyze = (report: ParsedReport): AnalysisResult => {
   const appFor = (appId: string, appName?: string): AppBuilder => {
     let app = apps.get(appId)
     if (!app) {
-      const name = KNOWN_APPS[appId]?.name ?? appName ?? guessAppName(appId)
+      const name = ownValue(KNOWN_APPS, appId)?.name ?? appName ?? guessAppName(appId)
       app = {
         id: appId,
         name,
@@ -153,7 +154,7 @@ export const analyze = (report: ParsedReport): AnalysisResult => {
 
   const classify = (contact: Contact) => {
     const app = appFor(contact.appId, contact.appName)
-    const ownCompany = KNOWN_APPS[contact.appId]?.companyId
+    const ownCompany = ownValue(KNOWN_APPS, contact.appId)?.companyId
     const match = lookupDomain(contact.domain)
 
     if (match) {
@@ -222,7 +223,7 @@ export const analyze = (report: ParsedReport): AnalysisResult => {
       trackerCount: thirdParties.filter((tp) => tp.categories.some(isTrackingCategory)).length,
       firstParty: toHits(app.firstParty),
       unrecognized: toHits(app.unrecognized),
-      access: report.access[app.id] ?? [],
+      access: ownValue(report.access, app.id) ?? [],
       level: worstCategory(thirdParties.flatMap((tp) => tp.categories)).level
     }
   })

@@ -137,6 +137,6 @@ describe('parseReport', () => {
 
   it('explains empty and unknown files', () => {
     expect(() => parseReport('   \n')).toThrow(/empty/)
-    expect(() => parseReport('hello world')).toThrow(/couldn't recognise/)
+    expect(() => parseReport('hello world')).toThrow(/couldn't recognize/)
   })
 })
