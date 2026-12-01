@@ -16,13 +16,9 @@ const LEGEND: { level: Level; label: string }[] = [
   { level: 'neutral', label: 'No known trackers' }
 ]
 
-/**
- * One sentence with the headline numbers, then a strip with one segment per
- * app, colored by the most serious tracker that app contacted
- */
 export const ResultsSummary = ({ result }: { result: AnalysisResult }) => {
   const { apps, appsWithTrackers, trackingCompanies } = result.totals
-  // apps with no tracker are gray, whatever else they contacted
+  // apps with no tracker are gray
   const levelOf = (app: AnalysisResult['apps'][number]): Level =>
     app.trackerCount > 0 ? app.level : 'neutral'
 

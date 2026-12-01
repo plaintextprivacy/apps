@@ -1,10 +1,9 @@
 /**
- * Everything shown in the "Where this information comes from" section.
- * Only list sources the tool actually uses. When the APK catalog arrives in
- * v2, add a row here and remove it from NOT_USED
+ * Everything shown in the "Where this information comes from" section
+ * Only list sources the tool uses
+ * TODO When the APK catalog arrives in v2, add a row here and remove it from NOT_USED
  */
 
-/** the public repo for this site. Change it if you named the repo differently */
 export const REPO_URL = 'https://github.com/plaintextprivacy/apps'
 
 /** bump this whenever data/trackers.ts is reviewed or extended */
@@ -16,9 +15,7 @@ export interface SourceLink {
 }
 
 export interface SourceRow {
-  /** what the person sees in their results */
   shows: string
-  /** where it comes from, in one or two short sentences */
   source: string
   links: SourceLink[]
 }

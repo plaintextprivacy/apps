@@ -48,9 +48,6 @@ export const AppCard = ({ app, platform }: { app: AppResult; platform: Platform 
 
   return (
     <li className='rounded-lg border border-default bg-bg-secondary'>
-      {/* Accordion pattern: the heading holds the button, so screen readers get a
-          real heading and a short button name. The button's ::after stretches
-          over the whole header so any part of it can be clicked */}
       <div className='relative p-4'>
         <h3 className='text-body-lg font-medium text-text-primary'>
           <button

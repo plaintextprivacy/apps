@@ -13,7 +13,7 @@ interface TabsProps<T extends string> {
   children: ReactNode
   panelClassName?: string
   /**
-   * Put the panel itself in the Tab order. Only needed when the panel has no
+   * Put the panel in the Tab order. Only needed when the panel has no
    * focusable content of its own, so keyboard users can still reach it
    */
   panelFocusable?: boolean
@@ -22,7 +22,7 @@ interface TabsProps<T extends string> {
 /**
  * Tabs following the WAI-ARIA Authoring Practices pattern: only the selected
  * tab is in the Tab order, arrow keys (and Home/End) move between tabs and
- * select them, and the panel is labelled by its tab
+ * select them, and the panel is labeled by its tab
  */
 export const Tabs = <T extends string>({
   label,

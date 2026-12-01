@@ -19,7 +19,7 @@ type State =
 
 export const AppTrafficPage = () => {
   usePageTitle('Who are your apps talking to? · Plaintext Privacy Apps')
-  // results live only in this component's state: never in storage or the URL
+  // results live only in this component's state
   const [state, setState] = useState<State>({ status: 'idle' })
   const runId = useRef(0)
   const analyzer = useRef<Analyzer | null>(null)
@@ -77,8 +77,6 @@ export const AppTrafficPage = () => {
         onSample={() => analyze({ text: sampleReport }, true)}
       />
 
-      {/* Both regions are always in the page so screen readers reliably announce
-          changes: progress politely, errors straight away */}
       <div>
         <div role='status'>
           {state.status === 'working' && (
