@@ -6,7 +6,6 @@
 
 export const REPO_URL = 'https://github.com/plaintextprivacy/apps'
 
-/** bump this whenever data/trackers.ts is reviewed or extended */
 export const TRACKER_LIST_REVIEWED = '2026-12-01'
 
 export interface SourceLink {
@@ -46,12 +45,14 @@ export const SOURCE_ROWS: SourceRow[] = [
   {
     shows: 'Which company owns a domain, and what kind of company it is',
     source:
-      'A tracker list that Plaintext Privacy maintains by hand. It’s a starting point, not a complete catalog.',
+      'Two lists, both built into this page. Plaintext Privacy keeps one by hand, focused on mobile apps, location data and data brokers. AdGuard’s companies database, which builds on WhoTracks.me, covers thousands more. Where the two disagree, ours wins.',
     links: [
       {
-        label: 'View the list',
+        label: 'Our list',
         url: `${REPO_URL}/blob/main/src/tools/app-traffic/data/trackers.ts`
-      }
+      },
+      { label: 'AdGuard companies database', url: 'https://github.com/AdguardTeam/companiesdb' },
+      { label: 'WhoTracks.me', url: 'https://whotracks.me' }
     ]
   },
   {
@@ -62,13 +63,13 @@ export const SOURCE_ROWS: SourceRow[] = [
   {
     shows: 'Companies marked “Not yet classified”',
     source:
-      'Your App Privacy Report names who owns some domains. We show that name when our list doesn’t know the domain.',
+      'Either AdGuard’s list names the company but not what the service does, or your App Privacy Report names the owner of a domain neither list knows.',
     links: [APPLE_REPORT]
   }
 ]
 
 export const NOT_USED: string[] = [
-  'Outside websites or tracking databases. The page can’t make network requests once it has loaded.',
+  'Live lookups. Both lists ship with the page, so nothing about your file is checked against an outside service, and the page can’t make network requests once it has loaded.',
   'Anyone else’s files or results.',
   'App files (APKs) or hands-on testing of apps. Neither is used yet, so results show who an app contacted, not what it sent.'
 ]

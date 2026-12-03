@@ -1,4 +1,8 @@
-import { analyzeInput, type AnalysisInput, type AnalysisResponse } from './analyzeInput'
+import type { AnalysisInput, AnalysisResponse } from './analyzeInput'
+
+/* loaded only when the worker can't be used */
+const analyzeOnMainThread = (input: AnalysisInput): Promise<AnalysisResponse> =>
+  import('./analyzeInput').then(({ analyzeInput }) => analyzeInput(input))
 
 export interface Analyzer {
   run: (input: AnalysisInput) => Promise<AnalysisResponse>
@@ -8,8 +12,7 @@ export interface Analyzer {
 /**
  * Starts the analysis Web Worker straight away, so its script is already
  * loaded if the person switches to airplane mode before choosing a file.
- * Falls back to the main thread where workers aren't available (tests, old
- * browsers) or the worker fails. Either way everything stays on the device
+ * Falls back to the main thread where workers aren't available
  *
  * The worker keeps nothing between runs: each message is parsed, answered
  * and then out of scope
@@ -24,7 +27,6 @@ export const createAnalyzer = (): Analyzer => {
     worker = null
   }
 
-  // one run at a time: the page disables the file picker while working
   let pending: ((response: AnalysisResponse) => void) | null = null
   let pendingInput: AnalysisInput | null = null
 
@@ -35,11 +37,9 @@ export const createAnalyzer = (): Analyzer => {
       pendingInput = null
     }
     worker.onerror = () => {
-      // e.g. the worker script failed to load: finish this run, and any
-      // later ones, on the main thread
       worker?.terminate()
       worker = null
-      if (pending && pendingInput) analyzeInput(pendingInput).then(pending)
+      if (pending && pendingInput) analyzeOnMainThread(pendingInput).then(pending)
       pending = null
       pendingInput = null
     }
@@ -47,7 +47,7 @@ export const createAnalyzer = (): Analyzer => {
 
   return {
     run: (input) => {
-      if (!worker) return analyzeInput(input)
+      if (!worker) return analyzeOnMainThread(input)
       return new Promise((resolve) => {
         pending = resolve
         pendingInput = input

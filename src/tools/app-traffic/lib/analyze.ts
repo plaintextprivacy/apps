@@ -1,7 +1,7 @@
 import { isTrackingCategory, levelRank, worstCategory, type CategoryId } from '../data/categories'
-import { COMPANIES, type Company } from '../data/trackers'
 import { KNOWN_APPS, guessAppName } from '../data/apps'
-import { domainSuffixes, registrableDomain } from './domain'
+import { registrableDomain } from './domain'
+import { lookupDomain } from './trackerIndex'
 import type {
   AnalysisResult,
   AppResult,
@@ -12,25 +12,7 @@ import type {
   ThirdParty
 } from './types'
 
-interface Match {
-  company: Company
-  category: CategoryId
-}
-
-const DOMAIN_INDEX = new Map<string, Match>()
-for (const company of COMPANIES) {
-  for (const [domain, category] of Object.entries(company.domains)) {
-    DOMAIN_INDEX.set(domain, { company, category })
-  }
-}
-
-export const lookupDomain = (host: string): Match | undefined => {
-  for (const suffix of domainSuffixes(host)) {
-    const match = DOMAIN_INDEX.get(suffix)
-    if (match) return match
-  }
-  return undefined
-}
+export { lookupDomain }
 
 const IGNORED_TOKENS = new Set([
   'com',
@@ -158,7 +140,10 @@ export const analyze = (report: ParsedReport): AnalysisResult => {
     const match = lookupDomain(contact.domain)
 
     if (match) {
-      if (match.company.id === ownCompany) addHit(app.firstParty, contact.domain, contact.hits)
+      const ownDomain =
+        match.company.id === ownCompany ||
+        (match.source === 'adguard' && looksFirstParty(app.id, app.name, contact.domain))
+      if (ownDomain) addHit(app.firstParty, contact.domain, contact.hits)
       else
         addThirdParty(
           app,

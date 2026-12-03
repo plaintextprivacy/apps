@@ -99,7 +99,7 @@ export const CATEGORIES: Record<CategoryId, Category> = {
     id: 'unclassified',
     label: 'Not yet classified',
     description:
-      "A company we haven't cataloged yet. Your iPhone named the owner, but we don't know what the service does.",
+      "We know which company runs this service, but not yet what it does, so it isn't counted as a tracker.",
     level: 'neutral'
   }
 }

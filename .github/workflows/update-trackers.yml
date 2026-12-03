@@ -1,0 +1,77 @@
+name: Update tracker data
+
+# monthly AdGuard import; opens a PR only when the tracker data changed
+on:
+  schedule:
+    # 09:17 UTC on the 1st of each month
+    - cron: '17 9 1 * *'
+  # "Run workflow" button on the Actions tab
+  workflow_dispatch:
+
+concurrency:
+  group: update-trackers
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: Import and open PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: automated/tracker-data
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Import AdGuard data
+        run: npm run import-trackers
+
+      - name: Compare with committed data
+        id: compare
+        run: node scripts/summarize-tracker-changes.mjs "$RUNNER_TEMP/summary.md"
+
+      # PRs opened with GITHUB_TOKEN don't trigger CI, so run the checks here
+      - name: Type check, format, test, build
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          npm run typecheck
+          npm run format:check
+          npm test
+          npx vite build
+          grep -q "connect-src 'none'" dist/_headers
+
+      - name: Open or update pull request
+        if: steps.compare.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git add src/tools/app-traffic/data/adguard-trackers.json src/tools/app-traffic/data/adguard-trackers.meta.json
+          git commit -m "Update AdGuard tracker data"
+          # a newer run replaces an unmerged older one
+          git push --force origin "$BRANCH"
+
+          title="Update tracker data ($(date -u +%Y-%m-%d))"
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/summary.md"
+          fi
+
+      - name: No changes
+        if: steps.compare.outputs.changed != 'true'
+        run: echo "AdGuard's tracker data hasn't changed since the last import."

@@ -1,5 +1,6 @@
 import { ArrowUpRight, Minus } from 'lucide-react'
 import { NOT_USED, REPO_URL, SOURCE_ROWS, TRACKER_LIST_REVIEWED } from '../data/sources'
+import ADGUARD_META from '../data/adguard-trackers.meta.json'
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', {
@@ -63,8 +64,15 @@ export const Sources = () => (
     </ul>
 
     <p className='mt-8 text-caption text-text-tertiary'>
-      Tracker list last reviewed {formatDate(TRACKER_LIST_REVIEWED)}. Spotted a mistake or a missing
-      company?{' '}
+      Our list last reviewed {formatDate(TRACKER_LIST_REVIEWED)}. AdGuard data from{' '}
+      {formatDate(ADGUARD_META.upstreamUpdated.slice(0, 10))}, used under{' '}
+      <a
+        href='https://creativecommons.org/licenses/by-sa/4.0/'
+        className='text-text-secondary underline decoration-dotted hover:text-accent'
+      >
+        CC BY-SA 4.0
+      </a>{' '}
+      with categories adapted to this tool. Spotted a mistake or a missing company?{' '}
       <a
         href={`${REPO_URL}/issues`}
         className='text-text-secondary underline decoration-dotted hover:text-accent'
