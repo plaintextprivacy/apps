@@ -54,6 +54,23 @@ const load = async (name) => {
 
 const HOSTNAME = /^([a-z0-9_]([a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,62}$/
 
+/** one company and one domain per line, so PR diffs show each change */
+const serialize = ({ source, companies, domains }) =>
+  [
+    '{',
+    `  "source": ${JSON.stringify(source)},`,
+    '  "companies": [',
+    companies.map((company) => `    ${JSON.stringify(company)}`).join(',\n'),
+    '  ],',
+    '  "domains": {',
+    Object.entries(domains)
+      .map(([domain, value]) => `    ${JSON.stringify(domain)}: ${JSON.stringify(value)}`)
+      .join(',\n'),
+    '  }',
+    '}',
+    ''
+  ].join('\n')
+
 const main = async () => {
   const trackersDb = await load('trackers.json')
   const companiesDb = await load('companies.json')
@@ -114,7 +131,7 @@ const main = async () => {
     companies,
     domains: sortedDomains
   }
-  await writeFile(OUT, JSON.stringify(output) + '\n')
+  await writeFile(OUT, serialize(output))
   const meta = {
     upstreamUpdated: trackersDb.timeUpdated,
     domains: Object.keys(sortedDomains).length,
