@@ -3,10 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Plaintext Privacy Apps</title>
     <meta name="description" content="Small privacy tools from Plaintext Privacy. They run entirely in your browser, and nothing you load into them leaves your device." />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="/favicon.png" type="image/png" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Plaintext Privacy Apps" />
+    <meta property="og:description" content="Small privacy tools from Plaintext Privacy. They run entirely in your browser, and nothing you load into them leaves your device." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://apps.plaintextprivacy.org" />
+    <meta property="og:image" content="https://apps.plaintextprivacy.org/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Plaintext Privacy" />
+    <meta property="og:site_name" content="Plaintext Privacy" />
+
+    <!-- Twitter/X uses its own tag set, separate from Open Graph -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Plaintext Privacy Apps" />
+    <meta name="twitter:description" content="Small privacy tools from Plaintext Privacy. They run entirely in your browser, and nothing you load into them leaves your device." />
+    <meta name="twitter:image" content="https://apps.plaintextprivacy.org/og-image.png" />
+
+    <!-- Default favicon (fallback for unsupported browsers) -->
+    <link rel="icon" href="/favicon-light.png" type="image/png" />
+
+    <!-- Light mode favicon -->
+    <link rel="icon" href="/favicon-light.png" type="image/png" media="(prefers-color-scheme: light)" />
+
+    <!-- Dark mode favicon -->
+    <link rel="icon" href="/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
   </head>
   <body class="bg-bg-primary text-text-primary">
     <div id="root"></div>
